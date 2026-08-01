@@ -468,6 +468,12 @@ bool MainWindow::hideNoQuit() {
 	if (Core::Quitting()) {
 		return false;
 	}
+	if (cCloseToTray() && minimizeToTray()) {
+		if (const auto controller = sessionController()) {
+			controller->clearSectionStack();
+		}
+		return true;
+	}
 	const auto workMode = Core::App().settings().workMode();
 	using Mode = Core::Settings::WorkMode;
 	if (workMode == Mode::TrayOnly || workMode == Mode::WindowAndTray) {

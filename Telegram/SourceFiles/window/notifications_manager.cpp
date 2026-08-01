@@ -429,6 +429,10 @@ void System::schedule(Data::ItemNotification notification) {
 	const auto item = notification.item;
 	const auto type = notification.type;
 	const auto thread = item->notificationThread();
+	if (cMuteAll()) {
+		thread->popNotification(notification);
+		return;
+	}
 	const auto skip = skipNotification(notification);
 	if (skip.value == SkipState::Skip) {
 		thread->popNotification(notification);
@@ -1073,6 +1077,9 @@ void System::playSound(
 		not_null<Main::Session*> session,
 		DocumentId id,
 		float64 volumeOverride) {
+	if (cNoSound()) {
+		return;
+	}
 	lookupSound(&session->data(), id)->playOnce(volumeOverride);
 }
 
@@ -1544,7 +1551,7 @@ void Manager::notificationActionActivated(
 }
 
 void Manager::maybePlaySound(Fn<void()> playSound) {
-	if (_system->volumeSupported()) {
+	if (!cNoSound() && _system->volumeSupported()) {
 		doMaybePlaySound(std::move(playSound));
 	}
 }

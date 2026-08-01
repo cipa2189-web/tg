@@ -83,6 +83,9 @@ DeclareSetting(bool, DebugMode);
 DeclareReadSetting(bool, ManyInstance);
 DeclareSetting(bool, Quit);
 DeclareSetting(bool, Ghost);
+DeclareSetting(bool, MuteAll);
+DeclareSetting(bool, NoSound);
+DeclareSetting(bool, CloseToTray);
 
 DeclareSetting(QByteArray, LocalSalt);
 DeclareSetting(int, ScreenScale);
